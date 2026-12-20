@@ -1,32 +1,21 @@
-# 两个人的小账本
+# Flutter 客户端
 
-Flutter 情侣记账 App，使用 Supabase Auth 登录，账本、成员、收支记录和修改历史保存在 Supabase。
+本目录包含“情侣账本”的 Flutter Android/iOS 客户端。项目概览、Supabase 初始化、环境配置、运行、打包与安全说明请查看仓库根目录的 [`README.md`](../README.md)。
 
-## 配置 Supabase
+## 快速运行
 
-1. 在 Supabase Dashboard 的 SQL Editor 执行 `supabase-schema.sql`。首次运行前确认目标项目正确；脚本会创建应用表、RLS 策略、触发器和账本 RPC。
-2. 在 **Authentication → URL Configuration → Redirect URLs** 添加：
-   `io.supabase.flutter://reset-callback/`
-3. 在 **Authentication → Providers → Email** 按需要设置邮箱验证。开启验证时，新用户需先点击验证邮件再登录。
-4. 将项目 URL 和 publishable key 放入本机 `.env.json`，格式参照 `.env.json.example`。不要放数据库密码或 `service_role` key。
+在本目录准备好 `.env.json` 后执行：
 
-## 运行
-
-在 `app` 目录执行：
-
-```powershell
+```bash
 flutter pub get
 flutter run --dart-define-from-file=.env.json
 ```
 
-情侣双方分别注册后，一人创建账本并分享邀请码，另一人登录后输入邀请码加入。
+`.env.json` 的格式参照本目录下的 [`.env.json.example`](.env.json.example)。
 
-## 发布
+## 数据库脚本
 
-发布构建也要传入同一配置：
+- [`supabase-schema.sql`](supabase-schema.sql)：新 Supabase 项目的完整初始化脚本。
+- [`supabase-rename-ledger.sql`](supabase-rename-ledger.sql)：已完成初始化的项目启用账本改名功能时运行一次。
 
-```powershell
-flutter build apk --release --dart-define-from-file=.env.json
-```
-
-密码重置使用 Android 深度链接 `io.supabase.flutter://reset-callback/`。Android Manifest 已声明对应回调和联网权限。
+不要把本地 `.env.json`、数据库密码或 Supabase `service_role` key 提交到版本库。
