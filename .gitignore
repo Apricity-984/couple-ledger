@@ -1,0 +1,16 @@
+data.json
+data.json.tmp
+node_modules/
+.DS_Store
+.env
+.env.*
+!app/.env.json.example
+backups/
+
+app/.env.json
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/ios/Flutter/ephemeral/
